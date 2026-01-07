@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Financial Calculator Suite</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <nav class="main-nav">
+    <div class="nav-container">
+        <div class="nav-brand"><i class="fas fa-calculator"></i><span>Financial Suite</span></div>
+        <div class="nav-links">
+            <a href="setup.html" class="nav-link">Profit</a>
+            <a href="debt.html" class="nav-link">Debt</a>
+            <a href="dashboard.html" class="nav-link active">Dashboard</a>
+            <a href="earnings.html" class="nav-link">Earnings</a>
+            <a href="reports.html" class="nav-link">Reports</a>
+            <div id="userMenu" style="display: none;">
+                <button class="btn-user" id="userBtn">
+                    <i class="fas fa-user"></i>
+                    <span id="usernameDisplay"></span>
+                </button>
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+            <div id="authLinks">
+                <a href="index.html" class="nav-link">Login</a>
+                <a href="index.html" class="nav-link">Register</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="dashboard-header">
+        <h1>📊 Dashboard</h1>
+        <p>Your financial overview and progress tracking</p>
+    </div>
+    <div class="dashboard-content">
+        <div class="stats-grid">
+            <div class="stat-card debt">
+                <div class="stat-icon">💳</div>
+                <div class="stat-info">
+                    <h3>Total Debt</h3>
+                    <div class="stat-value" id="totalDebt">R 0.00</div>
+                    <div class="stat-label" id="debtProgress">No debts tracked</div>
+                </div>
+            </div>
+            <div class="stat-card earnings">
+                <div class="stat-icon">📦</div>
+                <div class="stat-info">
+                    <h3>Monthly Target</h3>
+                    <div class="stat-value" id="monthlyTarget">0 products</div>
+                    <div class="stat-label" id="targetProgress">Set your goal</div>
+                </div>
+            </div>
+            <div class="stat-card break-even">
+                <div class="stat-icon">⚖️</div>
+                <div class="stat-info">
+                    <h3>Break-Even Point</h3>
+                    <div class="stat-value" id="breakEvenUnits">0</div>
+                    <div class="stat-label">products to cover expenses</div>
+                </div>
+            </div>
+        </div>
+        <div class="goals-section">
+            <h2>🎯 Your Goals</h2>
+            <div class="goals-grid">
+                <div class="goal-card">
+                    <h4>💰 Financial Goals</h4>
+                    <ul id="financialGoalsList">
+                        <li>Complete setup first</li>
+                    </ul>
+                </div>
+                <div class="goal-card">
+                    <h4>📈 Sales Goals</h4>
+                    <ul id="salesGoalsList">
+                        <li>Complete setup first</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/dashboard-update.js"></script>
+<script>
+    // Check authentication on page load
+    document.addEventListener('DOMContentLoaded', async function() {
+        const isAuthenticated = await window.CalcAuth?.checkAuthStatus();
+        
+        if (!isAuthenticated) {
+            // User is not logged in, redirect to login page
+            window.location.href = 'index.html';
+            return;
+        }
+        
+        // User is authenticated, initialize the page
+        window.CalcAuth.initAuth();
+    });
+</script>
+</body>
+</html>

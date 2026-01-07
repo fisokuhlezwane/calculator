@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debt Calculator - Financial Calculator Suite</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <nav class="main-nav">
+    <div class="nav-container">
+        <div class="nav-brand"><i class="fas fa-calculator"></i><span>Financial Suite</span></div>
+        <div class="nav-links">
+            <a href="setup.html" class="nav-link">Profit</a>
+            <a href="debt.html" class="nav-link active">Debt</a>
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+            <a href="earnings.html" class="nav-link">Earnings</a>
+            <a href="reports.html" class="nav-link">Reports</a>
+            <div id="userMenu" style="display: none;">
+                <button class="btn-user" id="userBtn">
+                    <i class="fas fa-user"></i>
+                    <span id="usernameDisplay"></span>
+                </button>
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+            <div id="authLinks">
+                <a href="index.html" class="nav-link">Login</a>
+                <a href="index.html" class="nav-link">Register</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="calculator-header">
+        <h1>💳 Debt Timeline Calculator</h1>
+        <p>Calculate how long it will take to pay off your debts</p>
+    </div>
+
+    <div class="calculator-content">
+        <!-- Multiple Debt Management Section -->
+        <div class="calc-section">
+            <h2>💳 Complete Debt Portfolio</h2>
+            <p class="section-description">Add and manage multiple debts with different balances, interest rates, and minimum payments</p>
+            
+            <div class="debt-portfolio-form">
+                <h4>Add Individual Debt</h4>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Debt Name</label>
+                        <input type="text" id="debtName" class="form-input" placeholder="e.g., Credit Card, Car Loan">
+                    </div>
+                    <div class="form-group">
+                        <label>Current Balance (R)</label>
+                        <input type="number" id="debtBalance" value="5000" class="form-input" placeholder="Outstanding balance">
+                    </div>
+                    <div class="form-group">
+                        <label>Interest Rate (%)</label>
+                        <input type="number" id="debtRate" value="18.9" step="0.1" class="form-input" placeholder="Annual interest rate">
+                    </div>
+                    <div class="form-group">
+                        <label>Minimum Payment (R)</label>
+                        <input type="number" id="debtMinPayment" value="150" class="form-input" placeholder="Minimum monthly payment">
+                    </div>
+                </div>
+                <button class="btn-secondary" onclick="addDebtToPortfolio()">+ Add Debt to Portfolio</button>
+            </div>
+
+            <div id="debtPortfolio" class="debt-portfolio-display">
+                <div class="no-data"><p>No debts added yet. Add your first debt above.</p></div>
+            </div>
+        </div>
+
+        <!-- Payoff Strategy Selection -->
+        <div class="calc-section">
+            <h2>📊 Payoff Strategy</h2>
+            <p class="section-description">Choose your debt repayment strategy</p>
+            
+            <div class="strategy-selector">
+                <div class="strategy-option">
+                    <input type="radio" id="strategy-snowball" name="payoffStrategy" value="snowball" checked>
+                    <label for="strategy-snowball">
+                        <h4>❄️ Debt Snowball</h4>
+                        <p>Pay smallest debts first to build momentum and motivation</p>
+                    </label>
+                </div>
+                <div class="strategy-option">
+                    <input type="radio" id="strategy-avalanche" name="payoffStrategy" value="avalanche">
+                    <label for="strategy-avalanche">
+                        <h4>🏔️ Debt Avalanche</h4>
+                        <p>Pay highest interest debts first to minimize total interest</p>
+                    </label>
+                </div>
+                <div class="strategy-option">
+                    <input type="radio" id="strategy-balanced" name="payoffStrategy" value="balanced">
+                    <label for="strategy-balanced">
+                        <h4>⚖️ Balanced Approach</h4>
+                        <p>Equal distribution of extra payments across all debts</p>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Configuration -->
+        <div class="calc-section">
+            <h2>💰 Payment Configuration</h2>
+            <p class="section-description">Set your monthly payment amounts to calculate payoff timeline</p>
+            
+            <div class="calc-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Total Monthly Payment (R)</label>
+                        <input type="number" id="totalMonthlyPayment" class="form-input" placeholder="Total amount you can pay monthly">
+                        <small class="form-hint">Sum of all minimum payments plus any extra</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Extra Payment (R)</label>
+                        <input type="number" id="extraPayment" value="0" class="form-input" placeholder="Additional amount to pay">
+                        <small class="form-hint">One-time extra payment applied upfront</small>
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="calculateDebtPortfolioTimeline()">📊 Calculate Payoff Timeline</button>
+            </div>
+        </div>
+
+        <!-- Payoff Results -->
+        <div class="calc-section">
+            <h2>📊 Payoff Results</h2>
+            <p class="section-description">Your personalized debt payoff timeline and savings</p>
+            
+            <div id="payoffResults" class="results-container"></div>
+        </div>
+
+        <!-- Progress Visualization -->
+        <div class="calc-section">
+            <h2>📈 Your Debt Reduction Progress</h2>
+            <p class="section-description">Track your progress toward becoming debt-free</p>
+            
+            <div id="progressVisualization" class="progress-container"></div>
+        </div>
+
+        <!-- Milestone Tracking -->
+        <div class="calc-section">
+            <h2>🎯 Milestones & Achievements</h2>
+            <p class="section-description">Celebrate your progress with milestones</p>
+            
+            <div id="milestonesDisplay" class="milestones-container"></div>
+        </div>
+
+        <!-- Individual Debt Timelines -->
+        <div class="calc-section">
+            <h2>📋 Individual Debt Timelines</h2>
+            <p class="section-description">See payoff timeline for each debt individually</p>
+            
+            <div id="individualTimelines" class="timelines-container">
+                <div class="no-data"><p>Add debts above to see individual timelines</p></div>
+            </div>
+        </div>
+
+        <!-- Tips Section -->
+        <div class="tips-section">
+            <ul class="tips-list">
+                <li><strong>Debt Avalanche:</strong> Pay minimum on all debts, then apply extra payments to highest interest rate debt</li>
+                <li><strong>Debt Snowball:</strong> Pay minimum on all debts, then apply extra payments to smallest balance debt</li>
+                <li><strong>Increase Payments:</strong> Even small increases can significantly reduce payoff time and interest paid</li>
+                <li><strong>Negotiate Rates:</strong> Contact creditors to negotiate lower interest rates on high-balance debts</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/debt-calculator.js"></script>
+<script>
+    // Check authentication on page load
+    document.addEventListener('DOMContentLoaded', async function() {
+        const isAuthenticated = await window.CalcAuth?.checkAuthStatus();
+        
+        if (!isAuthenticated) {
+            // User is not logged in, redirect to login page
+            window.location.href = 'index.html';
+            return;
+        }
+        
+        // User is authenticated, initialize the page
+        window.CalcAuth.initAuth();
+    });
+</script>
+</body>
+</html>

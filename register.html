@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Calculator Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <main class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>Create Account</h1>
+                <p>Join Calculator Pro for advanced features</p>
+            </div>
+
+            <div class="user-type-selector">
+                <button class="type-btn active" data-type="solo">
+                    <i class="fas fa-user"></i>
+                    <span>Solo User</span>
+                    <small>Individual calculator</small>
+                </button>
+                <button class="type-btn" data-type="organization">
+                    <i class="fas fa-building"></i>
+                    <span>Organization</span>
+                    <small>Team or business</small>
+                </button>
+            </div>
+
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" class="form-control" required>
+                </div>
+
+                <div class="form-group" id="companyField" style="display: none;">
+                    <label for="company">Company Name (Optional)</label>
+                    <input type="text" id="company" class="form-control">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" class="form-control" required>
+                    <div class="password-strength">
+                        <div class="strength-bar">
+                            <div class="strength-fill" id="strengthFill"></div>
+                        </div>
+                        <small id="strengthText">Password strength: Weak</small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" class="form-control" required>
+                </div>
+
+                <div class="form-group checkbox">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms">I agree to the Terms & Conditions</label>
+                </div>
+
+                <button type="submit" class="btn-auth">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+
+                <div class="auth-link">
+                    Already have an account? <a href="login.html">Login here</a>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        // User type selection
+        document.querySelectorAll('.type-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const companyField = document.getElementById('companyField');
+                companyField.style.display = this.dataset.type === 'organization' ? 'block' : 'none';
+            });
+        });
+
+        // Password strength indicator
+        document.getElementById('password').addEventListener('input', function(e) {
+            const password = e.target.value;
+            const strengthFill = document.getElementById('strengthFill');
+            const strengthText = document.getElementById('strengthText');
+            
+            let strength = 0;
+            if (password.length >= 8) strength++;
+            if (/[A-Z]/.test(password)) strength++;
+            if (/[0-9]/.test(password)) strength++;
+            if (/[^A-Za-z0-9]/.test(password)) strength++;
+            
+            const width = strength * 25;
+            strengthFill.style.width = width + '%';
+            
+            if (strength === 0) {
+                strengthFill.style.backgroundColor = '#ff4444';
+                strengthText.textContent = 'Password strength: Very Weak';
+            } else if (strength === 1) {
+                strengthFill.style.backgroundColor = '#ff7744';
+                strengthText.textContent = 'Password strength: Weak';
+            } else if (strength === 2) {
+                strengthFill.style.backgroundColor = '#ffbb33';
+                strengthText.textContent = 'Password strength: Fair';
+            } else if (strength === 3) {
+                strengthFill.style.backgroundColor = '#99cc33';
+                strengthText.textContent = 'Password strength: Good';
+            } else {
+                strengthFill.style.backgroundColor = '#00c851';
+                strengthText.textContent = 'Password strength: Strong';
+            }
+        });
+
+        // Registration form submission
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const userData = {
+                type: document.querySelector('.type-btn.active').dataset.type,
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                password: document.getElementById('password').value,
+                confirmPassword: document.getElementById('confirmPassword').value,
+                company: document.getElementById('company').value || null
+            };
+            
+            // Validation
+            if (userData.password !== userData.confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            
+            if (userData.password.length < 8) {
+                alert('Password must be at least 8 characters long!');
+                return;
+            }
+            
+            if (!document.getElementById('terms').checked) {
+                alert('Please agree to the Terms & Conditions');
+                return;
+            }
+            
+            // Check if user already exists
+            const users = JSON.parse(localStorage.getItem('calc_users')) || [];
+            if (users.find(user => user.email === userData.email)) {
+                alert('Email already registered!');
+                return;
+            }
+            
+            // Create user
+            const user = {
+                id: Date.now(),
+                name: userData.name,
+                email: userData.email,
+                password: userData.password,
+                type: userData.type,
+                company: userData.company,
+                createdAt: new Date().toISOString(),
+                calculations: []
+            };
+            
+            // Save to localStorage
+            users.push(user);
+            localStorage.setItem('calc_users', JSON.stringify(users));
+            
+            // Set current session
+            localStorage.setItem('calc_current_user', JSON.stringify({
+                id: user.id,
+                name: user.name,
+                email: user.email,
+                type: user.type
+            }));
+            
+            alert('Registration successful! Redirecting to calculator...');
+            window.location.href = 'index.html';
+        });
+    </script>
+    <script>
+        // Redirect to index.html since authentication is handled there
+        window.location.href = 'index.html';
+    </script>
+</body>
+</html>

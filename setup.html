@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profit Calculator - Financial Calculator Suite</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <nav class="main-nav">
+    <div class="nav-container">
+        <div class="nav-brand"><i class="fas fa-calculator"></i><span>Financial Suite</span></div>
+        <div class="nav-links">
+            <a href="setup.html" class="nav-link active">Profit</a>
+            <a href="debt.html" class="nav-link">Debt</a>
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+            <a href="earnings.html" class="nav-link">Earnings</a>
+            <a href="reports.html" class="nav-link">Reports</a>
+            <div id="userMenu" style="display: none;">
+                <button class="btn-user" id="userBtn">
+                    <i class="fas fa-user"></i>
+                    <span id="usernameDisplay"></span>
+                </button>
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+            <div id="authLinks">
+                <a href="index.html" class="nav-link">Login</a>
+                <a href="index.html" class="nav-link">Register</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="calculator-header">
+        <h1>📈 Profit Calculator</h1>
+        <p>Calculate how many products you need to sell to make a desired profit</p>
+    </div>
+
+    <div class="calculator-content">
+        <div class="calc-section">
+            <h2>💹 Calculate Products Needed for Profit</h2>
+            <p class="section-description">Enter your business metrics to find out how many products to sell</p>
+            
+            <div class="calc-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Desired Profit (R)</label>
+                        <input type="number" id="desiredProfit" value="5000" class="form-input" placeholder="Profit amount you want">
+                        <small class="form-hint">How much profit you want to make</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Selling Price per Product (R)</label>
+                        <input type="number" id="sellingPrice" value="500" class="form-input" placeholder="Price per product">
+                        <small class="form-hint">What you charge customers</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Cost per Product (R)</label>
+                        <input type="number" id="costPerProduct" value="300" class="form-input" placeholder="Cost to acquire each product">
+                        <small class="form-hint">What you pay to get each product</small>
+                    </div>
+                </div>
+
+                <button class="btn-primary" onclick="calculateProfitProducts()">Calculate Products Needed</button>
+            </div>
+
+            <div id="profitResults" class="results-container"></div>
+        </div>
+
+        <!-- Profit Breakdown Section -->
+        <div class="calc-section">
+            <h2>💰 Profit Breakdown</h2>
+            <p class="section-description">See how profit changes with different sales volumes</p>
+            <div id="profitBreakdown" class="results-container"></div>
+        </div>
+
+        <!-- Tips Section -->
+        <div class="tips-section">
+            <h3>💡 Profit Maximization Tips</h3>
+            <ul class="tips-list">
+                <li><strong>Reduce Costs:</strong> Negotiate better prices with suppliers to increase profit per product</li>
+                <li><strong>Increase Price:</strong> Find the optimal price point that customers will pay</li>
+                <li><strong>Volume Sales:</strong> Selling more products at even small margins adds up quickly</li>
+                <li><strong>Efficiency:</strong> Reduce operational costs to improve overall profitability</li>
+                <li><strong>Mix Strategy:</strong> Combine high-margin and high-volume products for better profits</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/profit-calculator.js"></script>
+<script>
+    // Check authentication on page load
+    document.addEventListener('DOMContentLoaded', async function() {
+        const isAuthenticated = await window.CalcAuth?.checkAuthStatus();
+        
+        if (!isAuthenticated) {
+            // User is not logged in, redirect to login page
+            window.location.href = 'index.html';
+            return;
+        }
+        
+        // User is authenticated, initialize the page
+        window.CalcAuth.initAuth();
+    });
+</script>
+</body>
+</html>

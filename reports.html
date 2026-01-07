@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - Financial Calculator Suite</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <nav class="main-nav">
+    <div class="nav-container">
+        <div class="nav-brand"><i class="fas fa-calculator"></i><span>Financial Suite</span></div>
+        <div class="nav-links">
+            <a href="setup.html" class="nav-link">Profit</a>
+            <a href="debt.html" class="nav-link">Debt</a>
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+            <a href="earnings.html" class="nav-link">Earnings</a>
+            <a href="reports.html" class="nav-link active">Reports</a>
+            <div id="userMenu" style="display: none;">
+                <button class="btn-user" id="userBtn">
+                    <i class="fas fa-user"></i>
+                    <span id="usernameDisplay"></span>
+                </button>
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+            <div id="authLinks">
+                <a href="index.html" class="nav-link">Login</a>
+                <a href="index.html" class="nav-link">Register</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="reports-header">
+        <h1>📋 Financial Reports</h1>
+        <p>Generate and view your financial reports</p>
+    </div>
+    
+    <div class="reports-container">
+        <!-- Report Type Selection -->
+        <div class="report-tabs">
+            <button class="report-tab active" onclick="showReportType('summary')">Financial Summary</button>
+            <button class="report-tab" onclick="showReportType('debt')">Debt Report</button>
+            <button class="report-tab" onclick="showReportType('earnings')">Earnings Report</button>
+        </div>
+
+        <!-- Financial Summary Report -->
+        <div class="report-type active" id="summary-report">
+            <div class="report-section">
+                <h2>📊 Monthly Financial Summary</h2>
+                <p class="section-description">Overview of your current financial status</p>
+                <button class="btn-primary" onclick="generateSummaryReport()">Generate Summary Report</button>
+                <div class="report-output" id="summaryReportOutput"></div>
+            </div>
+        </div>
+
+        <!-- Debt Report -->
+        <div class="report-type" id="debt-report">
+            <div class="report-section">
+                <h2>💳 Debt Management Report</h2>
+                <p class="section-description">Detailed breakdown of all your debts and payment plans</p>
+                <button class="btn-primary" onclick="generateDebtReport()">Generate Debt Report</button>
+                <div class="report-output" id="debtReportOutput"></div>
+            </div>
+        </div>
+
+        <!-- Earnings Report -->
+        <div class="report-type" id="earnings-report">
+            <div class="report-section">
+                <h2>💰 Earnings & Sales Report</h2>
+                <p class="section-description">Analysis of your earnings targets and business metrics</p>
+                <button class="btn-primary" onclick="generateEarningsReport()">Generate Earnings Report</button>
+                <div class="report-output" id="earningsReportOutput"></div>
+            </div>
+        </div>
+
+        <!-- Export Options -->
+        <div class="export-section">
+            <h3>📥 Export Options</h3>
+            <button class="btn-secondary" onclick="exportToPDF()">Export as PDF</button>
+            <button class="btn-secondary" onclick="exportToCSV()">Export as CSV</button>
+            <button class="btn-secondary" onclick="printReport()">Print Report</button>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/reports.js"></script>
+<script src="js/reports-generator.js"></script>
+<script>
+    // Check authentication on page load
+    document.addEventListener('DOMContentLoaded', async function() {
+        const isAuthenticated = await window.CalcAuth?.checkAuthStatus();
+        
+        if (!isAuthenticated) {
+            // User is not logged in, redirect to login page
+            window.location.href = 'index.html';
+            return;
+        }
+        
+        // User is authenticated, initialize the page
+        window.CalcAuth.initAuth();
+    });
+</script>
+</body>
+</html>

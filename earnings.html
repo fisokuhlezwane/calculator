@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Earnings Calculator - Financial Calculator Suite</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <nav class="main-nav">
+    <div class="nav-container">
+        <div class="nav-brand"><i class="fas fa-calculator"></i><span>Financial Suite</span></div>
+        <div class="nav-links">
+            <a href="setup.html" class="nav-link">Profit</a>
+            <a href="debt.html" class="nav-link">Debt</a>
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+            <a href="earnings.html" class="nav-link active">Earnings</a>
+            <a href="reports.html" class="nav-link">Reports</a>
+            <div id="userMenu" style="display: none;">
+                <button class="btn-user" id="userBtn">
+                    <i class="fas fa-user"></i>
+                    <span id="usernameDisplay"></span>
+                </button>
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+            <div id="authLinks">
+                <a href="index.html" class="nav-link">Login</a>
+                <a href="index.html" class="nav-link">Register</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="calculator-header">
+        <h1>💰 Earnings & Sales Target Calculator</h1>
+        <p>Calculate how many products you need to sell to meet your profit goals</p>
+    </div>
+
+    <div class="calculator-content">
+        <div class="calc-section">
+            <h2>🎯 Sales Target Calculator</h2>
+            <p class="section-description">Configure your business metrics and calculate required sales targets</p>
+            
+            <div class="calc-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Target Monthly Profit (R)</label>
+                        <input type="number" id="targetProfit" value="8000" class="form-input" placeholder="Your desired profit">
+                        <small class="form-hint">How much profit you want to make each month</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Monthly Expenses (R)</label>
+                        <input type="number" id="monthlyExpenses" value="5000" class="form-input" placeholder="Total monthly expenses">
+                        <small class="form-hint">All your fixed and variable monthly costs</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Selling Price per Product (R)</label>
+                        <input type="number" id="sellingPrice" value="500" class="form-input" placeholder="Price you sell each item">
+                        <small class="form-hint">What you charge customers</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Dealer/Cost per Product (R)</label>
+                        <input type="number" id="dealerCost" value="300" class="form-input" placeholder="Cost to acquire each item">
+                        <small class="form-hint">What you pay to get each item</small>
+                    </div>
+                </div>
+                
+                <button class="btn-primary" onclick="calculateEarningsTarget()">Calculate Sales Target</button>
+            </div>
+
+            <div id="earningsResults" class="results-container"></div>
+        </div>
+
+        <!-- Multiple Product Scenarios -->
+        <div class="calc-section">
+            <h2>🔄 Compare Multiple Product Scenarios</h2>
+            <p class="section-description">Add different products with varying prices and margins to compare targets</p>
+            
+            <div id="productScenariosContainer" class="product-scenarios">
+                <div class="product-scenario-form">
+                    <h4>Add Product Scenario</h4>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Product Name</label>
+                            <input type="text" id="productName" class="form-input" placeholder="e.g., Premium Product">
+                        </div>
+                        <div class="form-group">
+                            <label>Selling Price (R)</label>
+                            <input type="number" id="scenarioSellingPrice" value="500" class="form-input" placeholder="Price per unit">
+                        </div>
+                        <div class="form-group">
+                            <label>Cost per Product (R)</label>
+                            <input type="number" id="scenarioCostPerProduct" value="300" class="form-input" placeholder="Cost per unit">
+                        </div>
+                        <div class="form-group">
+                            <label>Target Profit (R)</label>
+                            <input type="number" id="scenarioTargetProfit" value="8000" class="form-input" placeholder="Desired profit">
+                        </div>
+                    </div>
+                    <button class="btn-secondary" onclick="addProductScenario()">+ Add Scenario</button>
+                </div>
+
+                <div id="scenariosComparison" class="scenarios-comparison"></div>
+            </div>
+        </div>
+
+        <!-- Profit Target Comparison -->
+        <div class="calc-section">
+            <h2>💰 Compare Different Profit Targets</h2>
+            <p class="section-description">See how different profit goals affect your sales targets</p>
+            
+            <div class="profit-comparison-form">
+                <div class="form-group">
+                    <label>Enter profit targets (comma separated, e.g., 5000, 8000, 10000)</label>
+                    <input type="text" id="profitTargets" value="5000, 8000, 10000, 12000" class="form-input" placeholder="Profit amounts">
+                    <button class="btn-secondary" onclick="compareProfitTargets()">Compare Targets</button>
+                </div>
+            </div>
+
+            <div id="profitTargetsComparison" class="results-container"></div>
+        </div>
+
+        <!-- Business Metrics Summary -->
+        <div class="calc-section">
+            <h2>📈 Your Business Metrics</h2>
+            <p class="section-description">Key numbers from your setup</p>
+            <div id="businessMetrics" class="metrics-display">
+                <div class="no-data">
+                    <p>No business setup found. <a href="setup.html">Complete setup first</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tips Section -->
+        <div class="tips-section">
+            <h3>💡 Sales Growth Tips</h3>
+            <ul class="tips-list">
+                <li><strong>Increase Profit Margin:</strong> Negotiate better supplier costs to improve profit per product</li>
+                <li><strong>Volume Strategy:</strong> Focus on selling more products at consistent margins</li>
+                <li><strong>Price Optimization:</strong> Test different price points to find the sweet spot between volume and profit</li>
+                <li><strong>Break-Even First:</strong> Always cover your monthly expenses before targeting additional profit</li>
+                <li><strong>Reinvest Profits:</strong> Use initial profits to expand inventory and reach more customers</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/earnings-calculator.js"></script>
+<script>
+    // Check authentication on page load
+    document.addEventListener('DOMContentLoaded', async function() {
+        const isAuthenticated = await window.CalcAuth?.checkAuthStatus();
+        
+        if (!isAuthenticated) {
+            // User is not logged in, redirect to login page
+            window.location.href = 'index.html';
+            return;
+        }
+        
+        // User is authenticated, initialize the page
+        window.CalcAuth.initAuth();
+    });
+</script>
+</body>
+</html>
